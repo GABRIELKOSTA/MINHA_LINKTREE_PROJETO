@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Meus últimos serviços: apps, sites e ferramentas criados por Gabriel Kosta em 2026." />
+    <meta name="theme-color" content="#090909" />
+    <link rel="icon" type="image/png" href="LOGO_MINHA_FUNDO_TRANSPARENTE.png" />
+    <link rel="apple-touch-icon" href="LOGO_MINHA_FUNDO_TRANSPARENTE.png" />
+    <title>Meus últimos serviços — Gabriel Kosta</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="ultimos.css" />
+    <script src="script.js" defer></script>
+    <script src="ultimos.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient--one" aria-hidden="true"></div>
+    <div class="ambient ambient--two" aria-hidden="true"></div>
+
+    <main class="resume-shell">
+      <nav class="topbar topbar--actions-only resume-topbar" aria-label="Ações da página">
+        <div class="topbar__actions">
+          <a class="back-button" href="index.html"><span aria-hidden="true">←</span> Voltar</a>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z" /></svg>
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          </button>
+          <button class="icon-button" id="share-button" type="button" aria-label="Compartilhar página" title="Compartilhar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- HERO: vídeo em loop com os apps -->
+      <header class="apps-hero" id="apps">
+        <div class="apps-hero__copy">
+          <p class="eyebrow">MEUS ÚLTIMOS SERVIÇOS / 2026</p>
+          <h1>Tudo o que<br />criei este ano.</h1>
+          <p class="apps-hero__lead">Apps, sites e ferramentas que saíram do papel em 2026. Cada um nasceu de uma ideia e virou algo que dá para tocar, usar e testar.</p>
+
+          <div class="apps-hero__how">
+            <span>01</span>
+            <p><strong>Estes apps foram projetados e desenvolvidos por mim, todos só neste ano.</strong> Toque em qualquer app na tela do celular para assistir ao vídeo-resumo dele logo abaixo.</p>
+          </div>
+
+          <div class="app-chips" aria-label="Escolha um app">
+            <button type="button" data-app="estante-livre">Estante Livre</button>
+            <button type="button" data-app="trainkit">TrainKit</button>
+            <button type="button" data-app="punch-rush">Punch Rush</button>
+            <button type="button" data-app="chessnr">ChessNR</button>
+            <button type="button" data-app="cam-cards">CAM CARDS</button>
+            <button type="button" data-app="nos-dois">Nós Dois</button>
+            <button type="button" data-app="pizza-eater">Pizza Eater</button>
+          </div>
+        </div>
+
+        <figure class="phone">
+          <figcaption class="phone__caption"><span aria-hidden="true">✦</span> Ideias só deste ano! <span aria-hidden="true">✦</span></figcaption>
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <video class="phone__video" src="Material/Meus_Ultimos/web/loop.mp4" poster="Material/Meus_Ultimos/web/loop.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+              <!-- Botões invisíveis posicionados sobre cada ícone do vídeo -->
+              <button class="hotspot" type="button" data-app="estante-livre" style="left:8.5%;top:16.2%" aria-label="Ver resumo do app Estante Livre"></button>
+              <button class="hotspot" type="button" data-app="trainkit" style="left:37%;top:16.2%" aria-label="Ver resumo do app TrainKit"></button>
+              <button class="hotspot" type="button" data-app="punch-rush" style="left:65.6%;top:16.2%" aria-label="Ver resumo do app Punch Rush"></button>
+              <button class="hotspot" type="button" data-app="chessnr" style="left:8.5%;top:40.4%" aria-label="Ver resumo do app ChessNR"></button>
+              <button class="hotspot" type="button" data-app="cam-cards" style="left:37%;top:40.4%" aria-label="Ver resumo do app CAM CARDS"></button>
+              <button class="hotspot" type="button" data-app="nos-dois" style="left:65.6%;top:40.4%" aria-label="Ver resumo do app Nós Dois"></button>
+              <button class="hotspot" type="button" data-app="pizza-eater" style="left:37%;top:52.9%" aria-label="Ver resumo do app Pizza Eater"></button>
+            </div>
+          </div>
+          <span class="phone__hint" aria-hidden="true">Toque em um app ↓</span>
+        </figure>
+      </header>
+
+      <!-- Telinha com o vídeo-resumo do app escolhido -->
+      <section class="app-viewer" id="app-viewer" aria-live="polite" hidden>
+        <div class="app-viewer__media">
+          <video id="app-viewer-video" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="app-viewer__info">
+          <p class="eyebrow" id="app-viewer-index">APP 01 / 07</p>
+          <h2 id="app-viewer-title">Nome do app</h2>
+          <p class="app-viewer__type" id="app-viewer-type"></p>
+          <p class="app-viewer__desc" id="app-viewer-desc"></p>
+          <ul class="app-viewer__tags" id="app-viewer-tags"></ul>
+          <div class="app-viewer__nav">
+            <button type="button" id="app-prev">← Anterior</button>
+            <button type="button" id="app-next">Próximo →</button>
+            <button type="button" id="app-close" class="app-viewer__close">Fechar ✕</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="resume-nav ultimos-nav" aria-label="Seções da página">
+        <a href="#apps">Apps</a><a href="#servicos">Serviços</a><a href="#ferramentas">Ferramentas</a><a href="#contato">Contato</a>
+      </nav>
+
+      <!-- SERVIÇOS -->
+      <section class="resume-section" id="servicos" aria-labelledby="servicos-title">
+        <aside><span>02</span><p>Serviços<br />entregues</p></aside>
+        <div class="resume-section__content">
+          <h2 id="servicos-title">Páginas reais, para clientes reais.</h2>
+
+          <a class="connect-feature" href="https://gabrielkosta.github.io/CONNECT_SITE_DE_COMPRAS_OFC/index.html" target="_blank" rel="noreferrer">
+            <figure><img src="Material/Meus_Ultimos/prints/connect.jpg" alt="Página inicial da loja virtual Conectt" width="1899" height="912" loading="lazy" /></figure>
+            <div class="connect-feature__copy">
+              <span class="tag-new">Novo</span>
+              <p class="eyebrow">E-COMMERCE · SITE DE VENDAS</p>
+              <h3>Conectt — loja virtual completa</h3>
+              <p>Celulares, casa, camping, pesca e esportes em um só lugar: busca, departamentos, vitrine de ofertas e carrinho, pronto para vender.</p>
+              <span class="connect-feature__cta">Visitar o site ↗</span>
+            </div>
+          </a>
+
+          <div class="service-grid">
+            <a class="service-card" href="https://mcarsreparacaoautomotivaa.com/" target="_blank" rel="noreferrer">
+              <figure><img src="Material/web/mcars.jpg" alt="Landing page da M Cars" loading="lazy" /></figure>
+              <span>Landing page</span><strong>M Cars</strong><em>Reparação automotiva ↗</em>
+            </a>
+            <a class="service-card" href="https://ageuagro.com/" target="_blank" rel="noreferrer">
+              <figure><img src="Material/web/ageu.jpg" alt="Landing page da Ageu Agro" loading="lazy" /></figure>
+              <span>Landing page</span><strong>Ageu Agro</strong><em>Agronegócio ↗</em>
+            </a>
+            <a class="service-card" href="https://texaspickupcenter.com/" target="_blank" rel="noreferrer">
+              <figure><img src="Material/web/texas.jpg" alt="Landing page da Texas Pickup Center" loading="lazy" /></figure>
+              <span>Landing page</span><strong>Texas Pickup</strong><em>Automotivo ↗</em>
+            </a>
+            <a class="service-card" href="https://itatilacurriculo.netlify.app/" target="_blank" rel="noreferrer">
+              <figure><img src="Material/web/curriculo_itatila.jpg" alt="Currículo digital de Itatila" loading="lazy" /></figure>
+              <span>Currículo digital</span><strong>Itatila Kaiane</strong><em>Editorial ↗</em>
+            </a>
+            <a class="service-card" href="https://altinacurriculo.netlify.app/" target="_blank" rel="noreferrer">
+              <figure><img src="Material/web/curriculo_altina.jpg" alt="Currículo digital de Altina" loading="lazy" /></figure>
+              <span>Currículo digital</span><strong>Altina Costa</strong><em>Executivo ↗</em>
+            </a>
+            <a class="service-card service-card--more" href="portfolio.html">
+              <span>Portfólio</span><strong>Ver todos os projetos</strong><em>Abrir portfólio ↗</em>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FERRAMENTAS -->
+      <section class="resume-section" id="ferramentas" aria-labelledby="ferramentas-title">
+        <aside><span>03</span><p>Utilidades &amp;<br />mecanismos</p></aside>
+        <div class="resume-section__content">
+          <h2 id="ferramentas-title">Ferramentas internas para a empresa.</h2>
+          <p class="tools-lead">Criei estas ferramentas em 2026 para agilizar consultas e organizar o dia a dia dos setores de <strong>Captação</strong>, <strong>Marketing</strong>, <strong>CRM</strong> e <strong>Poker Experts</strong>.</p>
+          <p class="tools-lead">Elas reuniram informações que antes ficavam espalhadas, melhoraram a comunicação e a integração entre as equipes e, quando preciso, deram suporte à vistoria e ao monitoramento das operações.</p>
+          <div class="sector-pills" aria-label="Setores atendidos"><span>Captação</span><span>Marketing</span><span>CRM</span><span>Poker Experts</span></div>
+
+          <div class="tool-grid">
+            <figure class="tool-card tool-card--wide">
+              <button type="button" class="tool-card__zoom" data-full="Material/Meus_Ultimos/prints/crm-agame-filtro.jpg" aria-label="Ampliar print da Planilha A-Game">
+                <img src="Material/Meus_Ultimos/prints/crm-agame-filtro.jpg" alt="Planilha A-Game: painel de leads de jogadores e agentes" loading="lazy" />
+              </button>
+              <figcaption><span>Captação</span><strong>Planilha A-Game</strong>Leads de jogadores e agentes sincronizados com o Google Sheets, com status, prioridade, follow-ups e filtro por captador.</figcaption>
+            </figure>
+            <figure class="tool-card">
+              <button type="button" class="tool-card__zoom" data-full="Material/Meus_Ultimos/prints/crm-perfis-poker.jpg" aria-label="Ampliar print de Perfis de poker">
+                <img src="Material/Meus_Ultimos/prints/crm-perfis-poker.jpg" alt="Central de captação: perfis de poker" loading="lazy" />
+              </button>
+              <figcaption><span>Captação</span><strong>Perfis de poker</strong>Cadastro de perfis de referência, com categoria, marcação e exportação em CSV para a equipe.</figcaption>
+            </figure>
+            <figure class="tool-card">
+              <button type="button" class="tool-card__zoom" data-full="Material/Meus_Ultimos/prints/crm-emails.jpg" aria-label="Ampliar print do Visualizador de Emails">
+                <img src="Material/Meus_Ultimos/prints/crm-emails.jpg" alt="Central de CRM: visualizador de e-mails" loading="lazy" />
+              </button>
+              <figcaption><span>CRM · Marketing</span><strong>Visualizador de e-mails</strong>Biblioteca das campanhas em HTML, com prévia, edição, download em ZIP e filtro por data.</figcaption>
+            </figure>
+            <figure class="tool-card tool-card--wide">
+              <button type="button" class="tool-card__zoom" data-full="Material/Meus_Ultimos/prints/poker-dashboard.jpg" aria-label="Ampliar print do Dashboard Poker Profissionals">
+                <img src="Material/Meus_Ultimos/prints/poker-dashboard.jpg" alt="Poker Profissionals: dashboard de Fee, Player Winnings, Rake e Comissão" loading="lazy" />
+              </button>
+              <figcaption><span>Poker Experts</span><strong>Dashboard financeiro do clube</strong>Fee, Player Winnings, Rake e Comissão por dia, semana e mês, com gráficos das últimas 12 semanas e lançamento automático: basta colar o print do Club Data que o sistema lê e preenche os valores.</figcaption>
+            </figure>
+            <figure class="tool-card">
+              <button type="button" class="tool-card__zoom" data-full="Material/Meus_Ultimos/prints/poker-troca.jpg" aria-label="Ampliar print da Troca">
+                <img src="Material/Meus_Ultimos/prints/poker-troca.jpg" alt="Poker Profissionals: mapa de conexões entre agentes e jogadores" loading="lazy" />
+              </button>
+              <figcaption><span>Poker Experts</span><strong>Troca: mapa de conexões</strong>Liga agentes e jogadores, com IP e país, e destaca IPs repetidos para facilitar o monitoramento.</figcaption>
+            </figure>
+            <figure class="tool-card">
+              <button type="button" class="tool-card__zoom" data-full="Material/Meus_Ultimos/prints/crm-agame.jpg" aria-label="Ampliar print da visão geral de leads">
+                <img src="Material/Meus_Ultimos/prints/crm-agame.jpg" alt="Planilha A-Game: visão geral de todos os leads" loading="lazy" />
+              </button>
+              <figcaption><span>Captação</span><strong>Visão geral dos leads</strong>Indicadores de cadastro, 1ª compra, follow-ups atrasados e ações do dia em um só painel.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-closing" id="contato">
+        <div><p class="eyebrow">TEM UMA IDEIA?</p><h2>A próxima pode ser a sua.</h2></div>
+        <div class="resume-closing__actions"><a href="https://wa.me/5562992181791?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seus%20%C3%BAltimos%20servi%C3%A7os%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noreferrer">Conversar no WhatsApp ↗</a><a href="mailto:gabrielkostactl@gmail.com">Enviar e-mail ↗</a></div>
+      </section>
+
+      <footer><span>© <span id="current-year"></span> Gabriel Kosta</span><span class="footer-dot" aria-hidden="true"></span><span>Ideias de 2026.</span></footer>
+    </main>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lightbox__close" aria-label="Fechar imagem">✕</button>
+      <img alt="" />
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Link copiado!</div>
+  </body>
+</html>
