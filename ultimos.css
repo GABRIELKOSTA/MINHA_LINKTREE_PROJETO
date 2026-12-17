@@ -45,6 +45,8 @@
 .app-viewer__close { margin-left: auto; }
 @keyframes viewer-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
+.ultimos-download { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--inverse-bg); color: var(--inverse); font: 700 10px "Space Mono", monospace; text-transform: uppercase; white-space: nowrap; }
+.ultimos-download:hover { box-shadow: 3px 3px 0 var(--accent); }
 .ultimos-nav { overflow-x: auto; grid-template-columns: repeat(8, minmax(100px, 1fr)); margin-top: 10px; }
 
 .animation-demo { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: #000; }
