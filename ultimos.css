@@ -12,7 +12,7 @@
 .app-chips { display: flex; max-width: 540px; margin-top: 22px; gap: 8px; flex-wrap: wrap; }
 .app-chips button { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 700 10px "Space Mono", monospace; text-transform: uppercase; cursor: pointer; transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease; }
 .app-chips button:hover { transform: translateY(-2px); border-color: var(--line-strong); color: var(--text); }
-.app-chips button.is-active { border-color: transparent; background: var(--inverse-bg); color: var(--inverse); }
+.app-chips button.is-active, .app-chips button[aria-pressed="true"] { border-color: transparent; background: var(--inverse-bg); color: var(--inverse); }
 
 /* Celular com o vídeo em loop */
 .phone { position: relative; width: min(330px, 80vw); margin: 0 auto; }
@@ -45,9 +45,16 @@
 .app-viewer__close { margin-left: auto; }
 @keyframes viewer-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-.ultimos-nav { overflow-x: auto; grid-template-columns: repeat(6, minmax(100px, 1fr)); margin-top: 10px; }
+.ultimos-nav { overflow-x: auto; grid-template-columns: repeat(7, minmax(100px, 1fr)); margin-top: 10px; }
 
 .animation-demo { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: #000; }
+
+.intro-switch { margin: 0 auto 24px; justify-content: center; }
+.intro-phone { width: min(330px, 100% - 24px); }
+.intro-phone .phone__screen { aspect-ratio: 478 / 850; background: #050505; }
+.intro-phone .phone__video { object-fit: contain; }
+.intro-phone.is-landscape { width: min(620px, 100% - 24px); }
+.intro-phone.is-landscape .phone__screen { aspect-ratio: 848 / 478; }
 
 /* Serviços */
 .connect-feature { display: grid; grid-template-columns: 1.3fr 1fr; margin-bottom: 18px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--inverse-bg); color: var(--inverse); box-shadow: 8px 8px 0 var(--accent); transition: transform .25s ease; }

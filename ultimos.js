@@ -95,8 +95,23 @@ document.querySelector('#app-next').addEventListener('click', () => openApp(curr
 document.querySelector('#app-close').addEventListener('click', closeApp);
 
 // Garante o loop do vídeo de abertura mesmo se o autoplay demorar
-const loopVideo = document.querySelector('.phone__video');
+const loopVideo = document.querySelector('#apps .phone__video');
 if (loopVideo) loopVideo.play().catch(() => {});
+
+const introVideo = document.querySelector('#intro-video');
+const introPhone = introVideo.closest('.intro-phone');
+const introButtons = document.querySelectorAll('[data-intro]');
+
+introButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+
+    introPhone.classList.toggle('is-landscape', button.hasAttribute('data-landscape'));
+    introButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+    introVideo.src = button.dataset.intro;
+    introVideo.play().catch(() => {});
+  });
+});
 
 // Lightbox dos prints
 const lightbox = document.querySelector('#lightbox');

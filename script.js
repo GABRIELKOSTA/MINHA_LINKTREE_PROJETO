@@ -68,3 +68,59 @@ shareButton.addEventListener('click', async () => {
 });
 
 document.querySelector('#current-year').textContent = new Date().getFullYear();
+
+async function prepareServicesMascot(container) {
+  const seenKey = 'link-page-services-mascot-seen';
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const canShow = () => !motionPreference.matches && (isReload || !localStorage.getItem(seenKey));
+  if (!canShow()) return;
+
+  let src = container.dataset.mascot;
+  let objectUrl;
+  if (window.location.protocol !== 'file:') {
+    try {
+      const response = await fetch(src);
+      if (!response.ok) return;
+      objectUrl = URL.createObjectURL(await response.blob());
+      src = objectUrl;
+    } catch {
+      return;
+    }
+  }
+
+  const image = new Image(540, 380);
+  image.alt = '';
+  image.className = 'services-mascot';
+
+  function finish() {
+    container.classList.remove('is-showing-mascot');
+    image.remove();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    window.removeEventListener('pagehide', finish);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .75) return;
+    observer.disconnect();
+
+    image.addEventListener('load', () => {
+      if (!canShow()) {
+        finish();
+        return;
+      }
+      localStorage.setItem(seenKey, '1');
+      image.addEventListener('animationend', finish, { once: true });
+      window.addEventListener('pagehide', finish, { once: true });
+      container.append(image);
+      container.classList.add('is-showing-mascot');
+    }, { once: true });
+    image.addEventListener('error', finish, { once: true });
+    image.src = src;
+  }, { rootMargin: '0px 0px -75px', threshold: .75 });
+
+  observer.observe(container);
+}
+
+const recentServices = document.querySelector('.recent-services[data-mascot]');
+if (recentServices) prepareServicesMascot(recentServices);

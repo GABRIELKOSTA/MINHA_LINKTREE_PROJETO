@@ -93,7 +93,7 @@
       </section>
 
       <nav class="resume-nav ultimos-nav" aria-label="Seções da página">
-        <a href="#apps">Apps</a><a href="#servicos">Serviços</a><a href="#ferramentas">Ferramentas</a><a href="#multiplas-telas">Múltiplas telas</a><a href="#animacao-2d">Animação 2D</a><a href="#contato">Contato</a>
+        <a href="#apps">Apps</a><a href="#servicos">Serviços</a><a href="#ferramentas">Ferramentas</a><a href="#multiplas-telas">Múltiplas telas</a><a href="#animacao-2d">Animação 2D</a><a href="#intros">Intros</a><a href="#contato">Contato</a>
       </nav>
 
       <!-- SERVIÇOS -->
@@ -214,6 +214,25 @@
             <source src="Material/Meus_Ultimos/prints/Teste_rosa--video_concat.mp4" type="video/mp4" />
             <a href="Material/Meus_Ultimos/prints/Teste_rosa--video_concat.mp4">Abrir o vídeo do teste</a>
           </video>
+        </div>
+      </section>
+
+      <section class="resume-section" id="intros" aria-labelledby="intros-title">
+        <aside><span>06</span><p>Aberturas<br />em vídeo</p></aside>
+        <div class="resume-section__content">
+          <h2 id="intros-title">Intros em vídeo</h2>
+          <p class="tools-lead">Minha experiência em <strong>motion design</strong> inclui a criação de aberturas animadas e testes de <strong>criação de logomarcas</strong>. Exploro como tipografia, formas e movimento podem expressar a identidade de uma marca. As versões vertical e horizontal abaixo mostram como a abertura se adapta a diferentes formatos de tela.</p>
+          <div class="app-chips intro-switch" role="group" aria-label="Formato da intro">
+            <button type="button" aria-controls="intro-video" aria-pressed="true" data-intro="Material/Meus_Ultimos/Intro/Intro_Vertical.mp4">Vertical</button>
+            <button type="button" aria-controls="intro-video" aria-pressed="false" data-intro="Material/Meus_Ultimos/Intro/Intro_Horizontal.mp4" data-landscape>Horizontal</button>
+          </div>
+          <div class="phone intro-phone">
+            <div class="phone__frame">
+              <div class="phone__screen">
+                <video id="intro-video" class="phone__video" src="Material/Meus_Ultimos/Intro/Intro_Vertical.mp4" controls autoplay muted loop playsinline preload="metadata" aria-label="Prévia da intro"></video>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
