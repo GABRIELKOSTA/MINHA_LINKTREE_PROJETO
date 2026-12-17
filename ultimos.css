@@ -45,7 +45,9 @@
 .app-viewer__close { margin-left: auto; }
 @keyframes viewer-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-.ultimos-nav { margin-top: 10px; }
+.ultimos-nav { overflow-x: auto; grid-template-columns: repeat(6, minmax(100px, 1fr)); margin-top: 10px; }
+
+.animation-demo { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: #000; }
 
 /* Serviços */
 .connect-feature { display: grid; grid-template-columns: 1.3fr 1fr; margin-bottom: 18px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--inverse-bg); color: var(--inverse); box-shadow: 8px 8px 0 var(--accent); transition: transform .25s ease; }
@@ -83,6 +85,7 @@
 .tool-card--wide { grid-column: 1 / -1; }
 .tool-card__zoom { display: block; padding: 0; overflow: hidden; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: zoom-in; }
 .tool-card__zoom img { display: block; width: 100%; aspect-ratio: 16 / 8.5; object-fit: cover; object-position: top; transition: transform .5s ease; }
+.tool-card--full-image .tool-card__zoom img { height: auto; aspect-ratio: auto; }
 .tool-card__zoom:hover img { transform: scale(1.03); }
 .tool-card figcaption { display: grid; gap: 6px; padding: 16px 18px 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .tool-card figcaption span { color: var(--muted); font: 700 8px "Space Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
